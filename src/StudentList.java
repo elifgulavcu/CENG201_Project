@@ -66,9 +66,50 @@ public class StudentList {
         Node current = head ;
         System.out.print("First ---> ");
         while(current != null){
+            System.out.println();
             System.out.print(current.student +" ----> ");
             current = current.next ;
         }
         System.out.println("END");
+    }
+
+    // sort the list by GPA
+    public void sortByGpa(){
+        head = mergeSort(head);
+    }
+
+    // merging lists
+    private Node merge (Node a, Node b){
+        if ( a == null)
+            return b ;
+        if(b == null)
+            return a ;
+        if(a.student.getGpa() >= b.student.getGpa()){
+            a.next = merge(a.next, b);
+            return a ;
+        }else{
+            b.next = merge(a, b.next);
+            return b ;
+        }
+    }
+
+    // first, divide in the list in two
+    // second, sort the list
+    private Node mergeSort(Node start){
+        if(start == null || start.next == null) {
+            return start ;
+        }
+        //found the middle
+        Node slow = start ;
+        Node fast = start.next ;
+        while (fast != null && fast.next != null){
+            slow = slow.next ;
+            fast = fast.next.next ;
+        }
+        // divide in the middle
+        Node second = slow.next ;
+        slow.next = null ;
+        // sort the two lists, then merging two lists
+        return merge(mergeSort(start) , mergeSort(second)) ;
     }
 }
